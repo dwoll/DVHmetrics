@@ -1,6 +1,7 @@
 parseDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan",
                                "Pinnacle", "Monaco", "HiArt", "RayStation",
-                               "ProSoma", "PRIMO", "Mirada"), ...) {
+                               "ProSoma", "PRIMO", "Mirada", "Cyberknife",
+                               "Mim"), ...) {
     type <- match.arg(type)
     dots <- list(...)
     if(hasName(dots, "hiart")) {
@@ -9,6 +10,14 @@ parseDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan",
 
     if(hasName(dots, "mirada")) {
         dots[["mirada"]] <- NULL
+    }
+    
+    if(hasName(dots, "cyberknife")) {
+        dots[["cyberknife"]] <- NULL
+    }
+    
+    if(hasName(dots, "mim")) {
+        dots[["mim"]] <- NULL
     }
     
     if(hasName(dots, "raystation")) {
@@ -32,7 +41,7 @@ parseDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan",
             IDline <- txt[grep("^(#PatientId):.+", txt)]
             IDres  <- sub("^.+?:[[:blank:]]*([[:alnum:][:punct:][:blank:]]+$)", "\\1", IDline, perl=TRUE)
             collWS(trimWS(IDres, side="both"))
-        } else if(type %in% c("HiArt", "PRIMO")) {
+        } else if(type %in% c("HiArt", "PRIMO", "Cyberknife", "Mim")) {
             gsub("[^a-z0-9]", "\\1", tempfile(pattern="", tmpdir=""))
         } else if(type == "ProSoma") {
             patName <- paste(substr(trimWS(rev(strsplit(txt[1], ",")[[1]])), 1, 1), collapse="")
@@ -47,7 +56,7 @@ parseDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan",
             IDres  <- sub("^.+?:[[:blank:]]+([[:alnum:][:punct:][:blank:]]+$)", "\\1", IDline, perl=TRUE)
             collWS(trimWS(IDres, side="both"))
         } else {
-            pInf <- paste0(txt,"/PatInfo.csv")
+            pInf <- paste0(txt, "/PatInfo.csv")
             if(file.exists(pInf)) {
                 PatInfo <- read.csv(pInf, header=TRUE)
                 removeWS(PatInfo$MedicalRecordNumber)
@@ -148,6 +157,6 @@ parseDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan",
     }
 
     ## patient id's as names for list components
-    names(DVHraw) <- vapply(DVHraw, getPatID, character(1))
+    names(DVHraw) <- vapply(DVHraw, getPatID, character(1L))
     DVHraw
 }

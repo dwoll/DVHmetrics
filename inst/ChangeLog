@@ -6,6 +6,9 @@ Version 0.4.4 (31 Aug, 2026)
     * showMeanDVH()
       - make sure uncertainty bands representing +/- 1 and 2
         SD do not extend beyond possible volume values
+    * readDVH()
+      - add support for Cyberknife / Mim
+        (thanks: Scott Jackson)
 
 Version 0.4.3 (31 Jul, 2025)
     * showDVH()

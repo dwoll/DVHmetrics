@@ -2,7 +2,7 @@
 ## returns a list (1 component per DVH file) of lists (1 component = 1 list per structure)
 readDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan", "Pinnacle",
                               "Monaco", "HiArt", "RayStation", "ProSoma",
-                              "PRIMO", "Mirada"),
+                              "PRIMO", "Mirada", "Cyberknife", "Mim"),
                     planInfo=FALSE, courseAsID=FALSE, add, ...) {
     type <- match.arg(type)
 
@@ -22,7 +22,9 @@ readDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan", "Pinnacle",
                        RayStation=parseRayStation,
                        ProSoma=parseProSoma,
                        PRIMO=parsePRIMO,
-                       Mirada=parseMirada)
+                       Mirada=parseMirada,
+                       Cyberknife=parseCyberknife,
+                       Mim=parseMim)
 
     ## if both volume_from_dvh and hiart / mirada / raystation are
     ## provided as additional arguments, need to put them in the same
@@ -46,9 +48,10 @@ readDVH <- function(x, type=c("Eclipse", "Cadplan", "Masterplan", "Pinnacle",
         NULL
     }
 
-    ## for HiArt, ProSoma, PRIMO, and Mirada files, no patient ID is given
+    ## for HiArt, ProSoma, PRIMO, Cyberknife, and Mirada files
+    ## no patient ID is given
     ## -> copy the random ID generated in parseDVH() to all DVHs
-    if(type %in% c("HiArt", "ProSoma", "PRIMO", "Mirada")) {
+    if(type %in% c("HiArt", "ProSoma", "PRIMO", "Mirada", "Cyberknife", "Mim")) {
         setID <- function(dvhL, id) {
             dvhLOut <- lapply(dvhL, function(y) {
                 y$patID <- id

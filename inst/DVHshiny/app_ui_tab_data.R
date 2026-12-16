@@ -11,7 +11,7 @@ fluidPage(
                                           list("Eclipse"=1, "CadPlan"=2, "MasterPlan"=3,
                                                "Pinnacle3"=4, "Monaco"=5, "HiArt"=6,
                                                "RayStation"=7, "ProSoma"=8, "PRIMO"=9,
-                                               "Mirada"=10)),
+                                               "Mirada"=10, "Cyberknife"=11, "Mim"=12)),
                              fileInput("DVHupload", "Select DVH file:", multiple=TRUE),
                              # radioButtons("fileenc", "File encoding:",
                              #              list("Default"=1, "UTF-8"=2, "UTF-8-BOM"=3)),

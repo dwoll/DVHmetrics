@@ -31,9 +31,9 @@ Sum plans are supported.
 
 For Eclipse starting with version 13, the date format is locale dependent as it uses words for day and month. Importing those dates as class \code{Date} requires that the correct locale is set (see \code{\link[base:locales]{Sys.setlocale}}), and that files containing accents are read using the correct encoding (see above). Otherwise, the date is stored as a character string.
 
-For files with absolute volume exported from Masterplan, Tomo HiArt, and Mirada, you can specify \code{volume_from_dvh=TRUE} if the structure volume should be guessed from the maximal volume given in the DVH for each structure.
+For files with absolute volume exported from Masterplan, Tomo HiArt, Mirada, Cyberknife, and Mim you can specify \code{volume_from_dvh=TRUE} if the structure volume should be guessed from the maximal volume given in the DVH for each structure.
 
-Since files from HiArt, ProSoma and PRIMO do not contain info on patient ID, the current workaround is to generate a random ID.
+Since files from HiArt, ProSoma, PRIMO, Cyberknife, and Mim do not contain info on patient ID, the current workaround is to generate a random ID.
 
 To export data from Tomo HiArt, copy to clipboard and then save to file from a text editor. Support for Tomo HiArt files is currently limited to those with absolute dose. Please send an anonymized sample file if you need to read files with relative dose. You can provide a list \code{hiart} with more information about patients and structures. The list should have one component for each file you import. Each component itself has to be a named list with optional components:
 \itemize{
@@ -44,7 +44,7 @@ To export data from Tomo HiArt, copy to clipboard and then save to file from a t
 \item{\code{structVol} - a named character vector like \code{c("PTV"=750, "LUNG"=1250)} giving the absolute structure volumes with names equal to structure names}
 \item{\code{volumeUnit} - a character string, either \code{"CC"} or \code{"cm3"}, for the structure volume unit}
 }
-The same approach can be used for RayStation files with a list \code{raystation}.
+The same approach can be used with a list \code{raystation}, \code{mirada}, \code{cyberknife}, \code{mim}.
 
 Pinnacle3 files have to be exported using its own scripting facility such that information from one patient is contained in one directory. A suitable export script is available on request from the package authors. The directory layout for one patient has to be as follows (experimental, likely to change in future versions):
 \itemize{

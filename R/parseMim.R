@@ -26,7 +26,7 @@ parseMim <- function(x, planInfo=FALSE, courseAsID=FALSE, ...) {
         }
     } else {
         ## TODO: need example file for this
-        warning("Cyberknife files with relative dose are not implemented")
+        warning("Mim files with relative dose are not implemented")
         isDoseRel <- TRUE
         doseUnit  <- NA_character_
     }
@@ -41,11 +41,11 @@ parseMim <- function(x, planInfo=FALSE, courseAsID=FALSE, ...) {
     doseRxUnit <- NA_character_
     structVol  <- NA_real_
     
-    ## Cyberknife has no patient id in file
-    ## check if additional information is given via option cyberknife
+    ## Mim has no patient id in file
+    ## check if additional information is given via option mim
     dots <- list(...)
-    if(hasName(dots, "cyberknife")) {
-        info <- dots[["cyberknife"]]
+    if(hasName(dots, "mim")) {
+        info <- dots[["mim"]]
 
         if(hasName(info, "date")) {
             DVHdate <- as.Date(info[["date"]], format="%Y-%m-%d")

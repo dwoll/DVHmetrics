@@ -220,116 +220,77 @@ function(x, toType=c("asis", "cumulative", "differential"),
          perDose=TRUE) {
     toType       <- match.arg(toType)
     toDoseUnit   <- match.arg(toDoseUnit)
+    interp       <- match.arg(interp)
 
     if(!is.null(nodes)) { stopifnot(nodes > 2) }
 
     ## copy old DVH structure and convert DVH as well as other dose info
     DVH <- x
-    if((toType == "asis") && (toDoseUnit == "asis") && (interp != "asis")) {
-        ## just interpolate existing DVHs
-        ## cumulative
-        DVH$dvh <- convertDVH(x$dvh, toType=toType,
-                              toDoseUnit="asis", interp=interp,
-                              nodes=nodes, rangeD=rangeD, perDose=perDose)
-        ## differential
-        if(!is.null(x$dvhDiff)) {
-            DVH$dvhDiff <- convertDVH(x$dvhDiff, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
-        }
-    } else if((toType == "asis") && (toDoseUnit != "asis") && (interp == "asis")) {
-        ## just change dose unit in DVH and remaining dose values
-        cf <- getConvFac(paste0(x$doseUnit, "2", toDoseUnit))
 
-        ## cumulative
-        DVH$dvh <- convertDVH(x$dvh, toType=toType,
-                              toDoseUnit="asis", interp=interp,
-                              nodes=nodes, rangeD=rangeD,
-                              perDose=perDose)
-        ## differential
-        if(!is.null(x$dvhDiff)) {
-            DVH$dvhDiff <- convertDVH(x$dvhDiff, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
+    if(toDoseUnit != "asis") {
+        ## convert dose unit first so subsequent interpolation or type conversion uses target unit
+        cf <- getConvFac(paste0(DVH$doseUnit, "2", toDoseUnit))
+
+        ## cumulative (skip if overwritten from dvhDiff below)
+        if((toType != "cumulative") || is.null(DVH$dvhDiff)) {
+            DVH$dvh <- convertDVH(DVH$dvh, toType="asis",
+                                  toDoseUnit="asis", interp="asis",
+                                  perDose=perDose)
+            DVH$dvh[ , "dose"] <- cf * DVH$dvh[ , "dose"]
         }
 
-        DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
-        DVH$doseMin   <- cf*x$doseMin
-        DVH$doseMax   <- cf*x$doseMax
-        DVH$doseRx    <- cf*x$doseRx
-        DVH$isoDoseRx <- cf*x$isoDoseRx
-        DVH$doseAvg   <- cf*x$doseAvg
-        DVH$doseMed   <- cf*x$doseMed
-        DVH$doseMode  <- cf*x$doseMode
-        DVH$doseSD    <- cf*x$doseSD
-        DVH$doseUnit  <- toDoseUnit
-    } else if((toType == "asis") && (toDoseUnit != "asis") && (interp != "asis")) {
-        ## change dose unit in DVH and remaining dose values
-        ## and interpolate
-        cf <- getConvFac(paste0(x$doseUnit, "2", toDoseUnit))
-
-        DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
-        DVH$doseMin   <- cf*x$doseMin
-        DVH$doseMax   <- cf*x$doseMax
-        DVH$doseRx    <- cf*x$doseRx
-        DVH$isoDoseRx <- cf*x$isoDoseRx
-        DVH$doseAvg   <- cf*x$doseAvg
-        DVH$doseMed   <- cf*x$doseMed
-        DVH$doseMode  <- cf*x$doseMode
-        DVH$doseSD    <- cf*x$doseSD
-        DVH$doseUnit  <- toDoseUnit
-    } else if((toType != "asis") && (toDoseUnit == "asis")) {
-        ## just change DVH type
-        if(toType == "differential") {
-            ## from cumulative to differential
-            DVH$dvhDiff <- convertDVH(x$dvh, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
+        ## differential (skip if overwritten from dvh below)
+        if((toType != "differential") && !is.null(DVH$dvhDiff)) {
+            DVH$dvhDiff <- convertDVH(DVH$dvhDiff, toType="asis",
+                                      toDoseUnit="asis", interp="asis",
                                       perDose=perDose)
-        } else {
-            ## from differential to cumulative
-            if(!is.null(x$dvhDiff)) {
-                DVH$dvh <- convertDVH(x$dvhDiff, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
-            } else {
-                warning("No differential DVH found. Left cumulative DVH as is.")
-            }
-        }
-    } else if((toType != "asis") && (toDoseUnit != "asis")) {
-        ## change DVH type and dose unit
-        cf <- getConvFac(paste0(x$doseUnit, "2", toDoseUnit))
-
-        if(toType == "differential") {
-            ## from cumulative to differential
-            DVH$dvhDiff <- convertDVH(x$dvh, toType=toType,
-                                      toDoseUnit=toDoseUnit, interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
-        } else {
-            ## from differential to cumulative
-            if(!is.null(x$dvhDiff)) {
-                DVH$dvh <- convertDVH(x$dvhDiff, toType=toType,
-                                      toDoseUnit=toDoseUnit, interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
-            } else {
-                warning("No differential DVH found. Left cumulative DVH as is.")
+            DVH$dvhDiff[ , "dose"] <- cf * DVH$dvhDiff[ , "dose"]
+            if(perDose) {
+                DVH$dvhDiff[ , "volume"]    <- DVH$dvhDiff[ , "volume"]    / cf
+                DVH$dvhDiff[ , "volumeRel"] <- DVH$dvhDiff[ , "volumeRel"] / cf
             }
         }
 
-        DVH$doseMin   <- cf*x$doseMin
-        DVH$doseMax   <- cf*x$doseMax
-        DVH$doseRx    <- cf*x$doseRx
-        DVH$isoDoseRx <- cf*x$isoDoseRx
-        DVH$doseAvg   <- cf*x$doseAvg
-        DVH$doseMed   <- cf*x$doseMed
-        DVH$doseMode  <- cf*x$doseMode
-        DVH$doseSD    <- cf*x$doseSD
+        DVH$doseMin   <- cf * DVH$doseMin
+        DVH$doseMax   <- cf * DVH$doseMax
+        DVH$doseRx    <- cf * DVH$doseRx
+        DVH$isoDoseRx <- cf * DVH$isoDoseRx
+        DVH$doseAvg   <- cf * DVH$doseAvg
+        DVH$doseMed   <- cf * DVH$doseMed
+        DVH$doseMode  <- cf * DVH$doseMode
+        DVH$doseSD    <- cf * DVH$doseSD
         DVH$doseUnit  <- toDoseUnit
+    }
+
+    if(toType == "asis") {
+        if(interp != "asis") {
+            ## interpolate existing DVHs
+            DVH$dvh <- convertDVH(DVH$dvh, toType=toType,
+                                  toDoseUnit="asis", interp=interp,
+                                  nodes=nodes, rangeD=rangeD, perDose=perDose)
+            if(!is.null(DVH$dvhDiff)) {
+                DVH$dvhDiff <- convertDVH(DVH$dvhDiff, toType=toType,
+                                          toDoseUnit="asis", interp=interp,
+                                          nodes=nodes, rangeD=rangeD,
+                                          perDose=perDose)
+            }
+        }
+    } else if(toType == "differential") {
+        ## from cumulative to differential
+        DVH$dvhDiff <- convertDVH(DVH$dvh, toType=toType,
+                                  toDoseUnit="asis", interp=interp,
+                                  nodes=nodes, rangeD=rangeD,
+                                  perDose=perDose)
+    } else {
+        ## from differential to cumulative
+        if(!is.null(DVH$dvhDiff)) {
+            DVH$dvh <- convertDVH(DVH$dvhDiff, toType=toType,
+                                  toDoseUnit="asis", interp=interp,
+                                  nodes=nodes, rangeD=rangeD,
+                                  perDose=perDose)
+        } else {
+            warning("No differential DVH found. Left cumulative DVH as is.")
+        }
     }
 
     return(DVH)

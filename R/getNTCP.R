@@ -5,6 +5,10 @@ function(x,
          TCPtcd50=NULL, TCPm=NULL, TCPn=NULL, TCPgamma50=NULL, NTCPs=NULL,
          EUDa=NULL, EUDfd=NULL, EUDab=NULL,
          TCPtype=c("probit", "logit", "poisson", "relative_seriality"), ...) {
+    if("EUDfn" %in% names(list(...))) {
+        warning("'EUDfn' is ignored; use 'EUDfd' (fraction dose) instead")
+    }
+
     out <- getNTCP(x=x,
                    NTCPtd50=TCPtcd50,
                    NTCPm=TCPm,
@@ -25,6 +29,10 @@ function(x,
          NTCPtd50=NULL, NTCPm=NULL, NTCPn=NULL, NTCPgamma50=NULL, NTCPs=NULL,
          EUDa=NULL, EUDfd=NULL, EUDab=NULL,
          NTCPtype=c("probit", "logit", "poisson", "relative_seriality"), ...) {
+    if("EUDfn" %in% names(list(...))) {
+        warning("'EUDfn' is ignored; use 'EUDfd' (fraction dose) instead")
+    }
+
     UseMethod("getNTCP")
 }
 

@@ -12,25 +12,25 @@ checkConstraint(x, constr, byPat=TRUE, semSign=FALSE,
                 sortBy=c("none", "observed", "compliance", "structure",
                          "constraint", "patID", "deltaV", "deltaD",
                          "dstMin", "dstMinRel"),
-                interp=c("linear", "spline", "smooth"), ...)
+                interp=c("linear", "spline", "ksmooth"), ...)
 
 \method{checkConstraint}{DVHs}(x, constr, byPat=TRUE, semSign=FALSE,
                 sortBy=c("none", "observed", "compliance", "structure",
                          "constraint", "patID", "deltaV", "deltaD",
                          "dstMin", "dstMinRel"),
-                interp=c("linear", "spline", "smooth"), ...)
+                interp=c("linear", "spline", "ksmooth"), ...)
 
 \method{checkConstraint}{DVHLst}(x, constr, byPat=TRUE, semSign=FALSE,
                 sortBy=c("none", "observed", "compliance", "structure",
                          "constraint", "patID", "deltaV", "deltaD",
                          "dstMin", "dstMinRel"),
-                interp=c("linear", "spline", "smooth"), ...)
+                interp=c("linear", "spline", "ksmooth"), ...)
 
 \method{checkConstraint}{DVHLstLst}(x, constr, byPat=TRUE, semSign=FALSE,
                 sortBy=c("none", "observed", "compliance", "structure",
                          "constraint", "patID", "deltaV", "deltaD",
                          "dstMin", "dstMinRel"),
-                interp=c("linear", "spline", "smooth"), ...)
+                interp=c("linear", "spline", "ksmooth"), ...)
 }
 \arguments{
   \item{x}{A single DVH (object of class \code{DVHs}), multiple DVHs from one patient/structure (object of class \code{DVHLst}), or multiple DVHs from many patients/structures (object of class \code{DVHLstLst}). See \code{\link[DVHmetrics]{readDVH}}.}

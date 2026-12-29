@@ -174,7 +174,7 @@ function(constr, byPat=TRUE, dvhID, dvhStruct) {
     
         if(length(dvhStruct) < length(dvhID)) {
             warning("Fewer structures than ID vectors -> structures get recycled")
-            dvhID <- rep(dvhStruct, length(dvhID))[seq_along(dvhID)]
+            dvhStruct <- rep(dvhStruct, length(dvhID))[seq_along(dvhID)]
         }
 
         ## 1st expand structures

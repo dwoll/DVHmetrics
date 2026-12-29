@@ -3,7 +3,7 @@ checkConstraint <-
 function(x, constr, byPat=TRUE, semSign=FALSE,
          sortBy=c("none", "observed", "compliance", "structure",
                   "constraint", "patID", "deltaV", "deltaD", "dstMin", "dstMinRel"),
-         interp=c("linear", "spline", "smooth"), ...) {
+         interp=c("linear", "spline", "ksmooth"), ...) {
     UseMethod("checkConstraint")
 }
 
@@ -11,7 +11,7 @@ checkConstraint.DVHs <-
 function(x, constr, byPat=TRUE, semSign=FALSE,
          sortBy=c("none", "observed", "compliance", "structure",
                   "constraint", "patID", "deltaV", "deltaD", "dstMin", "dstMinRel"),
-         interp=c("linear", "spline", "smooth"), ...) {
+         interp=c("linear", "spline", "ksmooth"), ...) {
     x <- if(byPat) {
         setNames(list(x), x$structure)
     } else {
@@ -32,7 +32,7 @@ checkConstraint.DVHLst <-
 function(x, constr, byPat=TRUE, semSign=FALSE,
          sortBy=c("none", "observed", "compliance", "structure",
                   "constraint", "patID", "deltaV", "deltaD", "dstMin", "dstMinRel"),
-         interp=c("linear", "spline", "smooth"), ...) {
+         interp=c("linear", "spline", "ksmooth"), ...) {
     interp <- match.arg(interp)
 
     ## make sure DVH list is organized as required for byPat
@@ -216,7 +216,7 @@ checkConstraint.DVHLstLst <-
 function(x, constr, byPat=TRUE, semSign=FALSE,
          sortBy=c("none", "observed", "compliance", "structure",
                   "constraint", "patID", "deltaV", "deltaD", "dstMin", "dstMinRel"),
-         interp=c("linear", "spline", "smooth"), ...) {
+         interp=c("linear", "spline", "ksmooth"), ...) {
 
     interp <- match.arg(interp)
 

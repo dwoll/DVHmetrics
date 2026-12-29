@@ -69,5 +69,5 @@ getNTCP(dataMZ[[1]][["HEART"]],
         NTCPtd50=48, NTCPm=0.6, NTCPn=0.5, NTCPtype="probit")
 
 getNTCP(dataMZ[[1]][["HEART"]],
-        NTCPtd50=52.3, NTCPgamma=1.28, NTCPs=1, NTCPtype="relative_seriality")
+        NTCPtd50=52.3, NTCPgamma50=1.28, NTCPs=1, NTCPtype="relative_seriality")
 }

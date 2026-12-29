@@ -242,19 +242,6 @@ function(x, toType=c("asis", "cumulative", "differential"),
         ## just change dose unit in DVH and remaining dose values
         cf <- getConvFac(paste0(x$doseUnit, "2", toDoseUnit))
 
-        ## cumulative
-        DVH$dvh <- convertDVH(x$dvh, toType=toType,
-                              toDoseUnit="asis", interp=interp,
-                              nodes=nodes, rangeD=rangeD,
-                              perDose=perDose)
-        ## differential
-        if(!is.null(x$dvhDiff)) {
-            DVH$dvhDiff <- convertDVH(x$dvhDiff, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD,
-                                      perDose=perDose)
-        }
-
         DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
         DVH$doseMin   <- cf*x$doseMin
         DVH$doseMax   <- cf*x$doseMax
@@ -270,6 +257,19 @@ function(x, toType=c("asis", "cumulative", "differential"),
         ## and interpolate
         cf <- getConvFac(paste0(x$doseUnit, "2", toDoseUnit))
 
+        ## cumulative
+        DVH$dvh <- convertDVH(x$dvh, toType=toType,
+                              toDoseUnit="asis", interp=interp,
+                              nodes=nodes, rangeD=rangeD,
+                              perDose=perDose)
+        ## differential
+        if(!is.null(x$dvhDiff)) {
+            DVH$dvhDiff <- convertDVH(x$dvhDiff, toType=toType,
+                                      toDoseUnit="asis", interp=interp,
+                                      nodes=nodes, rangeD=rangeD,
+                                      perDose=perDose)
+        }
+        
         DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
         DVH$doseMin   <- cf*x$doseMin
         DVH$doseMax   <- cf*x$doseMax

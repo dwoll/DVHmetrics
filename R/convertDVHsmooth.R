@@ -287,17 +287,6 @@ function(x, toType=c("asis", "cumulative", "differential"),
             NA_real_
         }
 
-        ## cumulative
-        DVH$dvh <- convertDVHsmooth(x$dvh, toType=toType,
-                              toDoseUnit="asis", interp=interp,
-                              nodes=nodes, rangeD=rangeD, perDose=perDose)
-        ## differential
-        if(!is.null(x$dvhDiff)) {
-            DVH$dvhDiff <- convertDVHsmooth(x$dvhDiff, toType=toType,
-                                      toDoseUnit="asis", interp=interp,
-                                      nodes=nodes, rangeD=rangeD, perDose=perDose)
-        }
-
         DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
         DVH$doseMin   <- cf*x$doseMin
         DVH$doseMax   <- cf*x$doseMax
@@ -319,6 +308,17 @@ function(x, toType=c("asis", "cumulative", "differential"),
             NA_real_
         }
 
+        ## cumulative
+        DVH$dvh <- convertDVHsmooth(x$dvh, toType=toType,
+                                    toDoseUnit="asis", interp=interp,
+                                    nodes=nodes, rangeD=rangeD, perDose=perDose)
+        ## differential
+        if(!is.null(x$dvhDiff)) {
+            DVH$dvhDiff <- convertDVHsmooth(x$dvhDiff, toType=toType,
+                                            toDoseUnit="asis", interp=interp,
+                                            nodes=nodes, rangeD=rangeD, perDose=perDose)
+        }
+        
         DVH$dvh[ , "dose"] <- cf*x$dvh[ , "dose"]
         DVH$doseMin   <- cf*x$doseMin
         DVH$doseMax   <- cf*x$doseMax

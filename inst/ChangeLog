@@ -9,6 +9,10 @@ Version 0.4.4 (31 Aug, 2026)
     * readDVH()
       - add support for Cyberknife / Mim
         (thanks: Scott Jackson)
+    * getMetric()
+      - V* metrics: fix spline and kernel smoothing interpolation
+    * Shiny apps
+      - remove legacy versions pre-dating bs4Dash 2.*
 
 Version 0.4.3 (31 Jul, 2025)
     * showDVH()

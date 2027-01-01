@@ -143,13 +143,13 @@ function(x, metric, patID, structure,
             sm <- try(KernSmooth::locpoly(dose, vol, bandwidth=bw,
                                           gridsize=1001L, degree=3))
             if(!inherits(sm, "try-error")) {
-                idx <- which.min(sm$x-val)
+                idx <- which.min(abs(sm$x-val))
                 sm$y[idx]
             } else {
                 NA_real_
             }
         } else if(interp == "spline") {  # does interpolation beyond bounds
-            sfun <- try(splinefun(dose, vol, val, method="monoH.FC"))
+            sfun <- try(splinefun(dose, vol, method="monoH.FC"))
             if(!inherits(sfun, "try-error")) {
                 sfun(val)
             } else {

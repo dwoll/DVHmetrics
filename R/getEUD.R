@@ -2,6 +2,10 @@
 ## intended for other functions through ...
 getEUD <-
 function(x, EUDa, EUDfd=NULL, EUDab=NULL, ...) {
+    if("EUDfn" %in% names(list(...))) {
+        warning("'EUDfn' is ignored; use 'EUDfd' (fraction dose) instead")
+    }
+
     UseMethod("getEUD")
 }
 
@@ -17,13 +21,25 @@ function(x, EUDa, EUDfd=NULL, EUDab=NULL, ...) {
 		return(NA_real_)
 	}
 
+    hasEQD2 <- !is.null(EUDfd) && !is.null(EUDab)
+
     ## special cases
-	gEUD <- if(isTRUE(all.equal(EUDa, 1))) {
+	gEUD <- if(isTRUE(all.equal(EUDa, 1)) && !hasEQD2) {
 		getMetric(x, "DMEAN")$DMEAN
 	} else if(is.infinite(EUDa) && (EUDa > 0)) {  # +Inf
-		getMetric(x, "DMAX")$DMAX
+		dmax <- getMetric(x, "DMAX")$DMAX
+        if(hasEQD2 && isTRUE(dmax > 0)) {
+            getEQD2(D=dmax, fd=EUDfd, ab=EUDab)$EQD2
+        } else {
+            dmax
+        }
 	} else if(is.infinite(EUDa) && (EUDa < 0)) {  # -Inf
-		getMetric(x, "DMIN")$DMIN
+		dmin <- getMetric(x, "DMIN")$DMIN
+        if(hasEQD2 && isTRUE(dmin > 0)) {
+            getEQD2(D=dmin, fd=EUDfd, ab=EUDab)$EQD2
+        } else {
+            dmin
+        }
 	} else {
         ## get differential DVH
         xD <- convertDVH(x, toType="differential", toDoseUnit="asis", perDose=FALSE)
@@ -39,7 +55,7 @@ function(x, EUDa, EUDfd=NULL, EUDab=NULL, ...) {
             volume    <- xD$dvhDiff[ , "volumeRel"]
         }
 
-        dose   <- if(!is.null(EUDfd) && !is.null(EUDab)) {
+        dose   <- if(hasEQD2) {
             getEQD2(D=xD$dvhDiff[ , "dose"], fd=EUDfd, ab=EUDab)$EQD2
         } else {
             xD$dvhDiff[ , "dose"]
